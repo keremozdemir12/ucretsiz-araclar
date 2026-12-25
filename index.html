@@ -5,158 +5,127 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Para vermediğim 5 yapay zekâ aracı</title>
 <meta name="description" content="Her hafta kullandığım beş ücretsiz araç: Whisper, MarkItDown, Openverse, Gemini Notebook ve Obsidian. Linkler, kurulum ve ilk deneme önerileri.">
+<meta name="theme-color" content="#782328">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://keremozdemir12.github.io/ucretsiz-araclar/">
+<link rel="icon" type="image/png" sizes="96x96" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/YoungSerif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/rehber.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://keremozdemir12.github.io/ucretsiz-araclar/">
 <meta property="og:title" content="Para vermediğim 5 yapay zekâ aracı">
 <meta property="og:description" content="Whisper, MarkItDown, Openverse, Gemini Notebook ve Obsidian: linkler ve kurulum. Kerem Özdemir">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://keremozdemir12.github.io/ucretsiz-araclar/">
-<meta name="theme-color" content="#F2E8D5">
-<meta name="color-scheme" content="light">
-<style>
-@font-face { font-family: "Young Serif"; src: url("YoungSerif.ttf") format("truetype"); font-display: swap; }
-:root {
-  --bg: #F2E8D5; --card: #FBF6EC; --fg: #14213D; --soft: rgba(20,33,61,.68); --faint: rgba(20,33,61,.12);
-  --red: #C8102E; --navy: #14213D; --cream: #F2E8D5;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; }
-body { background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-       -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
-.wrap { max-width: 560px; margin: 0 auto; padding: 0 16px calc(48px + env(safe-area-inset-bottom)); }
-h1, h2, .serif { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-feature-settings: "lnum" 1; }
-header { padding: 44px 0 26px; }
-.kicker { font-family: "Young Serif", serif; color: var(--red); font-size: 16px; letter-spacing: .02em; }
-h1 { font-size: clamp(36px, 10vw, 52px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 14px; }
-header p { color: var(--soft); font-size: 17px; }
-.tool { background: var(--card); border: 1px solid var(--faint); border-radius: 20px; padding: 20px 18px 18px; margin-top: 12px; }
-.tool .n { font-family: "Young Serif", serif; color: var(--red); font-size: 15px; }
-h2 { font-size: 26px; line-height: 1.15; letter-spacing: -.01em; margin: 2px 0 2px; }
-.tool .alt { font-size: 14px; color: var(--soft); }
-.tool p { margin: 10px 0 0; }
-.try { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--bg); font-size: 15.5px; }
-.try b { font-weight: 650; display: block; font-size: 13px; letter-spacing: .03em; color: var(--soft); margin-bottom: 2px; }
-.where { margin-top: 10px; font-size: 14px; color: var(--soft); }
-.btns { display: flex; gap: 8px; margin-top: 14px; }
-.btn { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 18px; border-radius: 14px;
-       background: var(--navy); color: var(--cream); font: 600 16.5px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
-       text-decoration: none; border: 0; cursor: pointer; transition: transform 100ms ease-out, opacity 100ms ease-out; }
-.btn.ghost { flex: 0 0 auto; background: transparent; color: var(--navy); border: 1.5px solid var(--faint); }
-.btn:active { transform: scale(.97); opacity: .9; }
-.btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-footer { margin-top: 28px; padding: 22px 18px; border-radius: 20px; background: var(--navy); color: var(--cream); }
-footer .serif { font-size: 23px; line-height: 1.2; }
-footer p { color: rgba(242,232,213,.78); font-size: 15.5px; margin-top: 8px; }
-footer .btns { margin-top: 16px; flex-wrap: wrap; }
-footer .btn { background: var(--cream); color: var(--navy); }
-footer .btn.ghost { background: transparent; color: var(--cream); border-color: rgba(242,232,213,.3); }
-footer .ig { color: var(--cream); text-decoration: none; border-bottom: 1px solid #E0324B; }
-.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); opacity: 0;
-         background: var(--navy); color: var(--cream); padding: 10px 16px; border-radius: 999px; font-size: 15px; pointer-events: none;
-         transition: opacity 180ms ease, transform 180ms ease; }
-.toast.on { opacity: 1; transform: translate(-50%, 0); }
-@media (prefers-reduced-motion: reduce) {
-  .btn, .toast { transition: opacity 150ms ease; }
-  .btn:active { transform: none; }
-  .toast, .toast.on { transform: translate(-50%, 0); }
-}
-.back-guide { display:inline-flex; align-items:center; gap:.45em; min-height:44px; margin:0 0 .45em; color:inherit; font:600 .95rem/1.25 system-ui,sans-serif; text-decoration:underline; text-underline-offset:.22em; }
-.back-guide:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
-header:has(.back-guide) { padding-top:12px; }
-footer .back-guide { margin:.4em 0 0; color:inherit; }
-.code { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--navy); color: var(--cream); font: 14.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; white-space: pre; }
-</style>
+<!-- og --><meta property="og:image" content="https://keremozdemir12.github.io/img/og/ucretsiz-araclar.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Para vermediğim 5 yapay zekâ aracı">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image"><!-- /og -->
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="back-guide" href="/#rehber-ucretsiz-araclar"><span aria-hidden="true">←</span> Rehberlere dön</a>
-    <div class="kicker">Videodaki 5 araç</div>
+<header class="mast">
+  <div class="wrap">
+    <nav aria-label="Site"><a class="ad" href="/">Kerem Özdemir</a><a href="/#rehber-ucretsiz-araclar"><span aria-hidden="true">←</span> Rehberlere dön</a></nav>
+    <span class="key">ARAC</span>
     <h1>Para vermediğim 5 yapay zekâ aracı</h1>
     <p>Beşini de her hafta kullanıyorum ve hiçbirine para ödemiyorum. Her birinin altına linkini, nasıl kurulduğunu ve ilk denemen için bir öneri bıraktım.</p>
-  </header>
-
+  </div>
+</header>
+<main class="wrap">
   <section class="tool">
-    <div class="n">1</div>
-    <h2>Whisper</h2>
+    <h2><span class="n">1</span>Whisper</h2>
     <div class="alt">Konuşmayı yazıya döker</div>
     <p>Ses kaydını ya da videoyu veriyorsun, konuşmayı yazıya döküyor. Türkçede de iyi çalışıyor. Kendi bilgisayarında çalıştığı için ücret yok, dosyan da dışarı gitmiyor.</p>
-    <p>Kodsuz yol: Buzz uygulamasını kur, dosyayı sürükle. Arkada Whisper çalışıyor.</p>
-    <div class="btns"><a class="btn" href="https://github.com/chidiwilliams/buzz">Buzz'ı aç</a></div>
-    <p>Terminal kullanıyorsan (Mac): benim kullandığım sürüm whisper.cpp.</p>
-    <div class="code">brew install whisper-cpp</div>
-    <div class="btns">
-      <button class="btn" type="button" data-copy="brew install whisper-cpp">Kurulumu kopyala</button>
-      <a class="btn ghost" href="https://github.com/ggml-org/whisper.cpp">GitHub</a>
-    </div>
-    <div class="try"><b>İLK DENEME</b>Telefonuna bir sesli not kaydet, bilgisayara at ve yazıya döktür.</div>
+    <p><b>Kodsuz yol: Buzz.</b> Arkada Whisper çalışıyor. Sayfadaki Installation başlığında Mac ve Windows indirme linkleri var.</p>
+    <div class="step"><b>1</b><span>Uygulamada artı simgesine bas, ses ya da video dosyanı seç.</span></div>
+    <div class="step"><b>2</b><span>Dili Türkçe seç, otomatikte bırakma. Büyük model daha iyi yazıyor ama ilk seferde indirmesi sürüyor.</span></div>
+    <div class="step"><b>3</b><span>Run’a bas. Durum “Completed” olunca satıra çift tıkla: metin orada, TXT olarak da kaydediliyor.</span></div>
+    <div class="btns"><a class="btn" href="https://github.com/chidiwilliams/buzz">Buzz’ı aç</a></div>
+    <div class="where">Windows kurulumda uyarı verirse “More info”, sonra “Run anyway” de: uygulama imzalı değil. Intel işlemcili Mac’te son çalışan sürüm 1.4.5.</div>
+    <p><b>Terminal yolu (Mac):</b> benim kullandığım sürüm whisper.cpp. <a href="https://brew.sh/">Homebrew</a> kuruluysa önce programı, sonra dil modelini indir (574 MB, bir kez):</p>
+    <div class="code">brew install whisper-cpp ffmpeg</div>
+    <div class="btns"><button class="btn ghost" type="button" data-copy="brew install whisper-cpp ffmpeg">Kurulumu kopyala</button><a class="btn ghost" href="https://github.com/ggml-org/whisper.cpp">GitHub</a></div>
+    <div class="code">curl -L -o ~/whisper-turbo.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin</div>
+    <div class="btns"><button class="btn ghost" type="button" data-copy="curl -L -o ~/whisper-turbo.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin">Model komutunu kopyala</button></div>
+    <p>Sonra her kayıt için iki satır. Telefonun sesli notu m4a olduğu için ilk satır onu mp3’e çeviriyor:</p>
+    <div class="code">ffmpeg -i kayit.m4a kayit.mp3
+whisper-cli -m ~/whisper-turbo.bin -l tr -otxt -f kayit.mp3</div>
+    <div class="btns"><button class="btn" type="button" data-copy="ffmpeg -i kayit.m4a kayit.mp3
+whisper-cli -m ~/whisper-turbo.bin -l tr -otxt -f kayit.mp3">İki satırı kopyala</button></div>
+    <div class="where">Metin aynı klasöre kayit.mp3.txt adıyla yazılıyor.</div>
+    <div class="try"><b>İlk deneme</b>Telefonuna bir sesli not kaydet, bilgisayara at ve yazıya döktür.</div>
     <div class="where">Bilgisayarda çalışıyor.</div>
   </section>
 
   <section class="tool">
-    <div class="n">2</div>
-    <h2>MarkItDown</h2>
-    <div class="alt">Microsoft'un ücretsiz aracı</div>
-    <p>PDF, Word, PowerPoint ve Excel dosyalarını yapay zekânın kolay okuduğu düz metne (Markdown) çeviriyor. Kotan daha uzun yetiyor, cevaplar da daha iyi oluyor. Python 3.10 ya da üstü gerekiyor.</p>
-    <div class="code">pip install 'markitdown[all]'</div>
-    <div class="btns">
-      <button class="btn" type="button" data-copy="pip install 'markitdown[all]'">Kurulumu kopyala</button>
-      <a class="btn ghost" href="https://github.com/microsoft/markitdown">GitHub</a>
-    </div>
+    <h2><span class="n">2</span>MarkItDown</h2>
+    <div class="alt">Microsoft’un ücretsiz aracı</div>
+    <p>PDF, Word, PowerPoint ve Excel dosyalarını yapay zekânın kolay okuduğu düz metne (Markdown) çeviriyor. Yapay zekâ sayfa düzeniyle uğraşmadığı için limitin daha yavaş doluyor.</p>
+    <p>Terminali aç (Mac’te Terminal, Windows’ta PowerShell). Önce küçük kurucuyu, sonra aracı kur. Python’u kendisi hallediyor.</p>
+    <div class="code">curl -LsSf https://astral.sh/uv/install.sh | sh</div>
+    <div class="btns"><button class="btn ghost" type="button" data-copy="curl -LsSf https://astral.sh/uv/install.sh | sh">Mac: 1. satırı kopyala</button></div>
+    <div class="code">winget install --id=astral-sh.uv <span style="white-space:nowrap">-e</span></div>
+    <div class="btns"><button class="btn ghost" type="button" data-copy="winget install --id=astral-sh.uv -e">Windows: 1. satırı kopyala</button></div>
+    <p>Terminali kapatıp yeniden aç, sonra iki sistemde de:</p>
+    <div class="code">uv tool install --python 3.13 "markitdown[all]"</div>
+    <div class="btns"><button class="btn ghost" type="button" data-copy="uv tool install --python 3.13 &quot;markitdown[all]&quot;">2. satırı kopyala</button></div>
     <p>Sonra terminalde çevir:</p>
     <div class="code">markitdown dosya.pdf -o dosya.md</div>
-    <div class="btns"><button class="btn" type="button" data-copy="markitdown dosya.pdf -o dosya.md">Komutu kopyala</button></div>
-    <div class="try"><b>İLK DENEME</b>Uzun bir ders PDF'ini çevir, çıkan .md dosyasını sohbete ekle ve "Bunu 10 maddede özetle" yaz.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="markitdown dosya.pdf -o dosya.md">Komutu kopyala</button><a class="btn ghost" href="https://github.com/microsoft/markitdown">GitHub</a></div>
+    <div class="where">Komut dosyayı bulamıyorsa önce klasörüne geç: <b>cd</b> yaz, bir boşluk bırak, klasörü terminal penceresine sürükle ve Enter’a bas. Taranmış PDF’lerde sonuç boş çıkıyor.</div>
+    <div class="try"><b>İlk deneme</b>Uzun bir ders PDF’ini çevir, çıkan .md dosyasını sohbete ekle ve “Bunu 10 maddede özetle” yaz.</div>
     <div class="where">Terminal istemiyorsan kodsuz yolu <a href="https://keremozdemir12.github.io/pdf-markdown/">PDF rehberinde</a> anlattım.</div>
   </section>
 
   <section class="tool">
-    <div class="n">3</div>
-    <h2>Openverse</h2>
+    <h2><span class="n">3</span>Openverse</h2>
     <div class="alt">Ücretsiz ses ve görsel arama</div>
     <p>Videolarında kullanabileceğin ücretsiz sesler, efektler ve görseller. Her sonucun lisansı yanında yazıyor. Kurulum yok, tarayıcıdan arıyorsun.</p>
-    <div class="try"><b>İLK DENEME</b>"whoosh" ya da "click" ara, sonucu aç ve lisansına bak. CC0 yazıyorsa istediğin gibi kullanabilirsin; CC BY ise açıklamada kaynağı belirt.</div>
+    <div class="try"><b>İlk deneme</b>“whoosh” ya da “click” ara, sonucu aç ve lisansına bak. CC0 yazıyorsa istediğin gibi kullanabilirsin; CC BY ise açıklamada kaynağı belirt. Lisansta NC varsa para kazandığın işte, ND varsa keserek ya da değiştirerek kullanma.</div>
     <div class="where">Telefonda ve bilgisayarda çalışıyor.</div>
-    <div class="btns"><a class="btn" href="https://openverse.org/">Openverse'ü aç</a></div>
+    <div class="btns"><a class="btn" href="https://openverse.org/">Openverse’ü aç</a></div>
   </section>
 
   <section class="tool">
-    <div class="n">4</div>
-    <h2>Gemini Notebook</h2>
+    <h2><span class="n">4</span>Gemini Notebook</h2>
     <div class="alt">Eski adı NotebookLM</div>
-    <p>Kendi notlarını ve PDF'lerini yüklüyorsun, sadece o kaynaklara bakarak cevap veriyor. Dışarıdan bilgi uydurmuyor.</p>
-    <div class="try"><b>İLK DENEME</b>Bir ders slaytını yükle ve "Bu konudan bana 10 soru sor" yaz.</div>
+    <p>Kendi notlarını ve PDF’lerini yüklüyorsun, o kaynaklara dayanarak cevap veriyor. Cevaptaki numaraya tıklayınca kaynaktaki yeri açılıyor. Yine de yanlış anlayabilir, önemli bilgide o yere bak.</p>
+    <p>Ücretsiz hesapta bir deftere 50 kaynak ekleyebiliyor, günde 50 soru sorabiliyorsun.</p>
+    <div class="try"><b>İlk deneme</b>Bir ders slaytını yükle ve “Bu konudan bana 10 soru sor” yaz.</div>
     <div class="where">Telefonda ve bilgisayarda çalışıyor.</div>
-    <div class="btns"><a class="btn" href="https://notebook.google.com/">Gemini Notebook'u aç</a></div>
+    <div class="btns"><a class="btn" href="https://notebook.google.com/">Gemini Notebook’u aç</a></div>
   </section>
 
   <section class="tool">
-    <div class="n">5</div>
-    <h2>Obsidian</h2>
+    <h2><span class="n">5</span>Obsidian</h2>
     <div class="alt">Not uygulaması</div>
     <p>Notlarım burada, bilgisayarımda düz metin dosyaları olarak duruyor. Yapay zekâ da bu klasörü okuyup yazabiliyor. Böylece kendimi her seferinde baştan anlatmak zorunda kalmıyorum.</p>
-    <p>Kurulum: Obsidian'ı indir, bir kasa (klasör) aç. Claude Code gibi klasöre erişebilen bir yapay zekâyı bu klasörde çalıştır.</p>
-    <div class="try"><b>İLK DENEME</b>Kasana "Ben.md" diye bir not aç, kim olduğunu ve ne üzerinde çalıştığını yaz. Yapay zekâya "Önce Ben.md'yi oku" de.</div>
+    <p>Kurulum: Obsidian’ı indir, bir kasa (klasör) aç. Claude Code gibi klasöre erişebilen bir yapay zekâyı bu klasörde çalıştır.</p>
+    <div class="try"><b>İlk deneme</b>Kasana “Ben.md” diye bir not aç, kim olduğunu ve ne üzerinde çalıştığını yaz. Yapay zekâya “Önce Ben.md’yi oku” de.</div>
     <div class="where">Bilgisayarda ve telefonda çalışıyor. Kural dosyası şablonu için <a href="https://keremozdemir12.github.io/kural-dosyasi/">kural rehberine</a> bak.</div>
-    <div class="btns"><a class="btn" href="https://obsidian.md/">Obsidian'ı aç</a></div>
+    <div class="btns"><a class="btn" href="https://obsidian.md/">Obsidian’ı aç</a></div>
   </section>
-
-  <footer>
+</main>
+<!-- sonra --><section class="sonra wrap"><h2>Sonra bunlara bak</h2><ul class="idx"><li><a href="/duet-oncesi/"><span class="k">DUET</span><span class="t">Duet’i bağlamadan önce</span><span class="d">E-postanı bağlamadan önce baktığım 5 şey.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/yapay-zekaya-yazma/"><span class="k">GIZLI</span><span class="t">Yapay zekâya yazmadan önce</span><span class="d">5 madde ve kapatman gereken ayarlar.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/turkce-siri/"><span class="k">SIRI</span><span class="t">Türkçe Siri’yi aç ve dene</span><span class="d">Hangi iPhone’larda var, nasıl açılır?</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul><a class="hepsi" href="/#rehberler">Bütün rehberleri gör</a></section><!-- /sonra -->
+<footer class="follow">
+  <div class="wrap">
     <div class="serif">İşine yarayacak birine gönder.</div>
     <p>Yapay zekânın suyunu sıkıyoruz: her gün bir araç, bir ayar ya da bir kısa yol paylaşıyorum. Takipte kal: <a class="ig" href="https://www.instagram.com/itskeremozdemir/">@itskeremozdemir</a></p>
     <div class="btns">
       <button class="btn" type="button" id="share">Bu sayfayı gönder</button>
-      <a class="btn ghost" href="https://www.instagram.com/itskeremozdemir/">Instagram</a>
+      <a class="btn ghost" href="https://www.instagram.com/itskeremozdemir/">Instagram’da takip et</a>
     </div>
-  <a class="back-guide" href="/#rehber-ucretsiz-araclar"><span aria-hidden="true">←</span> Rehberlere dön</a>
+    <img src="/img/baski.webp" width="640" height="640" alt="" loading="lazy">
+  </div>
 </footer>
-</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const toast = document.getElementById('toast');
 let t;
 function say(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('on'), 1800); }
 async function copy(text) {
-  try { await navigator.clipboard.writeText(text); say('Link kopyalandı'); }
-  catch (e) { prompt('Linki kopyala:', text); }
+  try { await navigator.clipboard.writeText(text); say('Kopyalandı'); }
+  catch (e) { prompt('Kopyala:', text); }
 }
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy)));
 document.getElementById('share').addEventListener('click', async () => {
